@@ -137,7 +137,7 @@ label download_platform:
 
     narrator "Little do you know, this decision will change your life."
 
-    jump game_continues
+    jump talon_story
 
 
 # Decline the Platform
@@ -157,22 +157,69 @@ label decline_platform:
     jump ending_safe
 
 
-# Main Storyline
+# Main Storyline FOR NOW --------------------
 
-label game_continues:
+# Talon - Character Storyline
+
+default talon_information_shared = False
+
+label talon_story:
 
     scene bg computer with fade
 
-    centered "{size=40}Day 1{/size}"
+    talon "Hey! I haven't seen you on here before."
 
-    narrator "Welcome to Online Connections."
+    mc "Yeah, I just downloaded the app today."
 
-    narrator "You have three new friend requests."
+    talon "Nice! Welcome to the platform."
 
-    narrator "Talon, Sean, and Cody."
+    mc "Thanks!"
 
-    mc "Well, I guess it's time to meet some new people."
+    narrator "You spend some time talking with Talon."
 
-    centered "Your story is just beginning."
+    narrator "The conversation seems friendly."
 
-    return
+    scene bg bedroom with fade
+
+    narrator "After a long day, you decide to go to sleep."
+
+    scene black with fade
+
+    centered "{size=40}Day 2{/size}"
+
+    scene bg computer with fade
+
+    narrator "You have another message from Talon."
+
+    talon "Hey! How's your day going?"
+
+    mc "Pretty good. How about you?"
+
+    talon "Not too bad."
+
+    narrator "As the conversation continues, Talon asks for your home address."
+
+    menu:
+        "Share your address":
+
+            $ talon_information_shared = True
+
+            mc "Sure, I can tell you."
+
+            narrator "You share your address with Talon."
+
+        "Keep your address private":
+
+            $ talon_information_shared = False
+
+            mc "Sorry, I'm not comfortable sharing that."
+
+            narrator "You decide to keep your information private."
+
+    narrator "Eventually, the conversation comes to an end."
+
+    scene bg bedroom with fade
+
+    narrator "You begin thinking about your interactions on the platform."
+
+    jump ending_talon
