@@ -1,5 +1,4 @@
-﻿
-# Online Connections - Visual Novel
+﻿# Online Connections - Visual Novel
 
 # Animations
 
@@ -14,22 +13,36 @@ transform still:
 
 
 # Characters
+
 define mc = Character("[player_name]")
 define friend = Character("[friend_name]")
 define narrator = Character(None)
 
-# Player information
+define talon = Character("Talon")
+define sean = Character("Sean")
+define cody = Character("Cody")
+
+
+# Player Information
+
 default player_name = "Player"
 default friend_name = "Mike"
 
+
+# Character Images
+
 image friend = "images/characters/sean.png"
 
+
 # Backgrounds
+
 image bg bedroom = "images/backgrounds/bedroom_day.png"
 image bg computer = "images/backgrounds/computer_day.png"
 image bg outside = Solid("#697c91")
 
-# Start of the game
+
+# Start of the Game
+
 label start:
 
     scene bg bedroom
@@ -42,11 +55,7 @@ label start:
 
     narrator "Another morning. Another day."
 
-    $ player_name = renpy.input(
-        "What is your name?",
-        default="Player",
-        length=20
-    ).strip()
+    $ player_name = renpy.input("What is your name?", default="Player", length=20).strip()
 
     if player_name == "":
         $ player_name = "Player"
@@ -61,11 +70,7 @@ label start:
 
     narrator "A message notification appears."
 
-    $ friend_name = renpy.input(
-        "What is your freinds name?",
-        default="Mike",
-        length=20
-    ).strip()
+    $ friend_name = renpy.input("What is your friend's name?", default="Mike", length=20).strip()
 
     if friend_name == "":
         $ friend_name = "Mike"
@@ -91,7 +96,7 @@ label start:
     friend "It's this new online friendship platform."
 
     friend "You can meet people, talk, and make new friends."
-    
+
     show friend at right, still
 
     mc "You know I don't usually do stuff like that."
@@ -99,7 +104,7 @@ label start:
     show friend at right, talking
 
     friend "Come on! Just give it a try."
-    
+
     show friend at right, still
 
     mc "..."
@@ -107,26 +112,20 @@ label start:
     stop music fadeout 2.0
 
     hide friend
-        menu:
+
+    menu:
         "Download the platform":
-            mc "Fine. I'll give it a shot."
             jump download_platform
 
         "Tell [friend_name] you're not interested":
-            mc "I don't really think it's for me."
+            jump decline_platform
 
-            show friend at right, talking
 
-            friend "That's fair. Just thought I'd ask."
-
-            friend "I'll talk to you later!"
-
-            hide friend
-
-            jump ending_safe
-
+# Download the Platform
 
 label download_platform:
+
+    mc "Fine. I'll give it a shot."
 
     narrator "You open the website and begin downloading the application."
 
@@ -140,6 +139,25 @@ label download_platform:
 
     jump game_continues
 
+
+# Decline the Platform
+
+label decline_platform:
+
+    mc "I don't really think it's for me."
+
+    show friend at right, talking
+
+    friend "That's fair. Just thought I'd ask."
+
+    friend "I'll talk to you later!"
+
+    hide friend
+
+    jump ending_safe
+
+
+# Main Storyline
 
 label game_continues:
 
