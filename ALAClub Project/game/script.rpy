@@ -1,5 +1,17 @@
-﻿
+
 # Online Connections - Visual Novel
+
+# Animations
+
+transform talking:
+    yoffset 0
+    ease 0.3 yoffset -15
+    ease 0.3 yoffset 0
+    repeat
+
+transform still:
+    yoffset 0
+
 
 # Characters
 define mc = Character("[player_name]")
@@ -8,11 +20,13 @@ define narrator = Character(None)
 
 # Player information
 default player_name = "Player"
-default friend_name = "John"
+default friend_name = "Mike"
+
+image friend = "images/characters/sean.png"
 
 # Backgrounds
-image bg bedroom = Solid("#303b55")
-image bg computer = Solid("#202b3d")
+image bg bedroom = "images/backgrounds/bedroom_day.png"
+image bg computer = "images/backgrounds/computer_day.png"
 image bg outside = Solid("#697c91")
 
 # Start of the game
@@ -48,40 +62,57 @@ label start:
     narrator "A message notification appears."
 
     $ friend_name = renpy.input(
-        "What is your friend's name?",
-        default="John",
+        "What is your freinds name?",
+        default="Mike",
         length=20
     ).strip()
 
     if friend_name == "":
-        $ friend_name = "John"
+        $ friend_name = "Mike"
+
+    show friend at right, talking
 
     friend "Hey! Are you there?"
 
+    show friend at right, still
+
     mc "Yeah, what's up?"
+
+    show friend at right, talking
 
     friend "I found something I think you'd like."
 
+    show friend at right, still
+
     mc "What is it?"
+
+    show friend at right, talking
 
     friend "It's this new online friendship platform."
 
     friend "You can meet people, talk, and make new friends."
+    
+    show friend at right, still
 
     mc "You know I don't usually do stuff like that."
 
+    show friend at right, talking
+
     friend "Come on! Just give it a try."
+    
+    show friend at right, still
 
     mc "..."
 
     stop music fadeout 2.0
-    
+
+    hide friend
     menu:
         "Download the platform":
             mc "Fine. I'll give it a shot."
             jump download_platform
 
-        "Tell John you're not interested":
+        "Tell Alex you're not interested":
             mc "I don't really think it's for me."
             friend "That's fair. Just thought I'd ask."
             jump stay_offline
