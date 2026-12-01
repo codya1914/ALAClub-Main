@@ -1,4 +1,4 @@
-
+﻿
 # Online Connections - Visual Novel
 
 # Animations
@@ -107,15 +107,23 @@ label start:
     stop music fadeout 2.0
 
     hide friend
-    menu:
+        menu:
         "Download the platform":
             mc "Fine. I'll give it a shot."
             jump download_platform
 
-        "Tell Alex you're not interested":
+        "Tell [friend_name] you're not interested":
             mc "I don't really think it's for me."
+
+            show friend at right, talking
+
             friend "That's fair. Just thought I'd ask."
-            jump stay_offline
+
+            friend "I'll talk to you later!"
+
+            hide friend
+
+            jump ending_safe
 
 
 label download_platform:
@@ -133,17 +141,20 @@ label download_platform:
     jump game_continues
 
 
-label stay_offline:
-
-    narrator "You close the conversation and return to what you were doing."
-
-    narrator "Maybe another day."
-
-    return
-
-
 label game_continues:
 
-    narrator "Your story is just beginning."
+    scene bg computer with fade
+
+    centered "{size=40}Day 1{/size}"
+
+    narrator "Welcome to Online Connections."
+
+    narrator "You have three new friend requests."
+
+    narrator "Talon, Sean, and Cody."
+
+    mc "Well, I guess it's time to meet some new people."
+
+    centered "Your story is just beginning."
 
     return
