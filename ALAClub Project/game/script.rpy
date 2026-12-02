@@ -45,6 +45,18 @@ image bg outside = Solid("#697c91")
 
 label start:
 
+    scene black
+
+    "Testing the Online Connections UI."
+
+    call screen online_connections
+
+    "You closed the application."
+
+    return
+
+label start2:
+
     scene bg bedroom
 
     play music "12 PM.mp3" fadein 2.0
