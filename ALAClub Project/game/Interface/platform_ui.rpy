@@ -3,7 +3,9 @@ screen online_connections():
     default selected_contact = "Talon"
 
     # Room background
-    add "images/backgrounds/computer_day.png"
+    add get_background()
+
+    use day_timer()
 
     # Slightly darken the room
     add Solid("#00000055")
@@ -39,13 +41,6 @@ screen online_connections():
                         bold True
                         color "#60CFFF"
                         xalign 0.02
-                        yalign 0.5
-
-                    text "Morning":
-                        size 24
-                        bold True
-                        color "#FFD580"
-                        xalign 0.98
                         yalign 0.5
 
             # -------------------------
