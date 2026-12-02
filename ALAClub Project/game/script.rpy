@@ -159,6 +159,24 @@ label decline_platform:
 
 # Main Storyline FOR NOW --------------------
 
+label game_continues:
+
+    scene bg computer with fade
+
+    centered "{size=40}Day 1{/size}"
+
+    narrator "Welcome to Online Connections."
+
+    narrator "You have three new friend requests."
+
+    narrator "Talon, Sean, and Cody."
+
+    mc "Well, I guess it's time to meet some new people."
+
+    centered "Your story is just beginning."
+
+    jump talon_story
+
 # Talon - Character Storyline
 
 default talon_information_shared = False
