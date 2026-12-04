@@ -43,7 +43,7 @@ image bg outside = Solid("#697c91")
 
 # Start of the Game
 
-label start:
+label start2:
 
     scene black
 
@@ -55,7 +55,7 @@ label start:
 
     return
 
-label start2:
+label start:
 
     scene bg bedroom
 
