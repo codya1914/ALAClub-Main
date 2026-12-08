@@ -38,6 +38,7 @@ label start:
         "Download the application":
 
             $ platform_installed = True
+            $ platform_was_installed = True
             $ change_risk(5)
 
             mc "Alright. I'll download it."
@@ -75,6 +76,10 @@ label open_platform:
 
         jump platform_uninstalled
 
+    if talon_story_complete:
+
+        jump ending_talon
+
     jump next_day
 
 
@@ -91,6 +96,10 @@ label platform_uninstalled:
     "You uninstall the application."
 
     mc "Maybe this was the better choice."
+
+    if personal_info_shared:
+
+        jump ending_talon
 
     jump ending_safe
 

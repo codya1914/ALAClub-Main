@@ -214,50 +214,22 @@ screen online_connections():
 
                                     elif selected_chat == "talon":
 
-                                        use incoming_message(
-                                            "Talon",
-                                            "Hey, you're new here right?"
-                                        )
+                                        for sender, message in talon_messages:
 
-                                        if talon_progress >= 1:
+                                            if sender == "You":
 
-                                            use outgoing_message(
-                                                "Yeah, Mike told me about this."
-                                            )
-
-                                            use incoming_message(
-                                                "Talon",
-                                                "Nice! Where are you from?"
-                                            )
-
-                                        if talon_progress >= 2:
-
-                                            if personal_info_shared:
-
-                                                use outgoing_message(
-                                                    "I can tell you where I live."
-                                                )
-
-                                                use incoming_message(
-                                                    "Talon",
-                                                    "Oh cool! I know that area."
-                                                )
+                                                use outgoing_message(message)
 
                                             else:
 
-                                                use outgoing_message(
-                                                    "Why do you want to know?"
-                                                )
+                                                use incoming_message(sender, message)
 
-                                                use incoming_message(
-                                                    "Talon",
-                                                    "Just curious."
-                                                )
+                                        if talon_story_complete:
 
-                                            use incoming_message(
-                                                "Talon",
-                                                "Anyway, I will talk to you later."
-                                            )
+                                            text "Talon has gone offline.":
+                                                size 18
+                                                color "#A0A0A0"
+                                                xalign 0.5
 
                                     elif selected_chat == "sean":
 
@@ -287,76 +259,25 @@ screen online_connections():
 
                                 if selected_chat == "talon":
 
-                                    if talon_progress == 0:
+                                    if not talon_story_complete:
 
-                                        textbutton "Respond":
-                                            text_size 22
-                                            text_idle_color "#90EE90"
-                                            text_hover_color "#FFFFFF"
+                                        for response_text, response_id in get_talon_responses():
 
-                                            background Solid("#294536")
-                                            hover_background Solid("#3D6650")
+                                            textbutton response_text:
 
-                                            padding (20, 10)
+                                                text_size 18
+                                                text_idle_color "#E2E8F0"
+                                                text_hover_color "#FFFFFF"
 
-                                            action [
-                                                Function(change_talon_trust, 5),
-                                                SetVariable("talon_progress", 1)
-                                            ]
+                                                background Solid("#354D63")
+                                                hover_background Solid("#456581")
 
-                                        textbutton "Ignore for now":
-                                            text_size 22
-                                            text_idle_color "#FF8585"
-                                            text_hover_color "#FFFFFF"
+                                                padding (15, 10)
 
-                                            background Solid("#493039")
-                                            hover_background Solid("#75404A")
-
-                                            padding (20, 10)
-
-                                            action SetVariable(
-                                                "selected_chat",
-                                                "none"
-                                            )
-
-                                    elif talon_progress == 1:
-
-                                        textbutton "Tell him where you live":
-                                            text_size 20
-                                            text_idle_color "#E2E8F0"
-                                            text_hover_color "#FFFFFF"
-
-                                            background Solid("#294536")
-                                            hover_background Solid("#3D6650")
-
-                                            padding (15, 10)
-
-                                            action [
-                                                Function(change_risk, 15),
-                                                Function(change_talon_trust, 10),
-                                                Function(record_choice, "risky"),
-                                                SetVariable("personal_info_shared", True),
-                                                SetVariable("talon_progress", 2),
-                                                SetVariable("talon_story_complete", True)
-                                            ]
-
-                                        textbutton "Why do you want to know?":
-                                            text_size 20
-                                            text_idle_color "#E2E8F0"
-                                            text_hover_color "#FFFFFF"
-
-                                            background Solid("#493039")
-                                            hover_background Solid("#75404A")
-
-                                            padding (15, 10)
-
-                                            action [
-                                                Function(change_awareness, 10),
-                                                Function(change_risk, -5),
-                                                Function(record_choice, "safe"),
-                                                SetVariable("talon_progress", 2),
-                                                SetVariable("talon_story_complete", True)
-                                            ]
+                                                action Function(
+                                                    talon_respond,
+                                                    response_id
+                                                )
 
                                     else:
 

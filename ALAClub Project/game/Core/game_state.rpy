@@ -18,6 +18,7 @@ default time_of_day = "morning"
 # -------------------------
 
 default platform_installed = False
+default platform_was_installed = False
 default platform_open = False
 
 default current_page = "home"
@@ -31,7 +32,7 @@ default show_settings = False
 # -------------------------
 
 default talon_progress = 0
-default talon_trust = 0
+default talon_trust = 25
 
 default talon_story_complete = False
 default personal_info_shared = False
