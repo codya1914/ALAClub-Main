@@ -1,9 +1,11 @@
 
+# time_system.rpy
+
+
 # ==============================
 # Day and Time Variables
 # ==============================
 
-default day = 1
 default time_elapsed = 0
 default day_duration = 60
 default day_finished = False
@@ -16,35 +18,34 @@ default day_finished = False
 init python:
 
     def update_time():
-        global time_elapsed, day_finished
 
-        if time_elapsed < day_duration:
-            time_elapsed += 1
+        if store.time_elapsed < store.day_duration:
 
-        if time_elapsed >= day_duration:
-            day_finished = True
-            renpy.show_screen("day_blackout")
+            store.time_elapsed += 1
+
+        store.time_of_day = get_time_period().lower()
+
+        if store.time_elapsed >= store.day_duration:
+
+            store.day_finished = True
 
 
-    def next_day():
-        global day, time_elapsed, day_finished
+    def reset_day_timer():
 
-        day += 1
-        time_elapsed = 0
-        day_finished = False
-
-        renpy.hide_screen("day_blackout")
+        store.time_elapsed = 0
+        store.day_finished = False
+        store.time_of_day = "morning"
 
 
     def get_time_period():
 
-        if time_elapsed < 15:
+        if store.time_elapsed < 15:
             return "Morning"
 
-        elif time_elapsed < 30:
+        elif store.time_elapsed < 30:
             return "Afternoon"
 
-        elif time_elapsed < 45:
+        elif store.time_elapsed < 45:
             return "Evening"
 
         else:
@@ -57,13 +58,13 @@ init python:
 
     def get_background():
 
-        if time_elapsed < 15:
+        if store.time_elapsed < 15:
             return "images/backgrounds/bedroom_day.png"
 
-        elif time_elapsed < 30:
+        elif store.time_elapsed < 30:
             return "images/backgrounds/computer_day.png"
 
-        elif time_elapsed < 45:
+        elif store.time_elapsed < 45:
             return "images/backgrounds/computer_sunset.png"
 
         else:
@@ -74,7 +75,6 @@ init python:
 # Timer Interface
 # ==============================
 
-
 screen day_timer():
 
     if not day_finished:
@@ -83,8 +83,8 @@ screen day_timer():
 
         frame:
 
-            xalign 0.98
-            yalign 0.02
+            xalign 0.5
+            yalign 0.98
 
             padding (20, 12)
             background Solid("#101820EE")
@@ -93,64 +93,58 @@ screen day_timer():
 
                 spacing 6
 
-                text "DAY [day]":
-                    size 24
-                    color "#FFFFFF"
-                    bold True
+                hbox:
 
-                text "[get_time_period()]":
-                    size 20
-                    color "#67D9FF"
+                    spacing 30
 
-                text "Time Remaining: [day_duration - time_elapsed]s":
-                    size 18
-                    color "#DDDDDD"
+                    text "DAY [day_number]":
+                        size 24
+                        color "#FFFFFF"
+                        bold True
+
+                    text "[get_time_period()]":
+                        size 20
+                        color "#67D9FF"
+
+                    text "Time Remaining: [day_duration - time_elapsed]s":
+                        size 18
+                        color "#DDDDDD"
 
                 bar:
+
                     value AnimatedValue(
                         value=day_duration - time_elapsed,
                         range=day_duration,
                         delay=0.2
                     )
-                    xsize 200
+
+                    xfill True
                     ysize 8
+
                     left_bar Solid("#67D9FF")
                     right_bar Solid("#303B48")
 
+
     else:
 
-        # Cover the entire screen
-        add Solid("#000000")
+        use day_blackout()
 
-        # Prevent interaction with the computer
-        button:
-            xfill True
-            yfill True
-            background None
-            action NullAction()
 
-        # End of day interface
-        vbox:
-
-            xalign 0.5
-            yalign 0.5
-            spacing 25
-
-            text "Day [day] Complete":
-                size 45
-                color "#FFFFFF"
-                xalign 0.5
-
-            textbutton "Next Day":
-                xalign 0.5
-                action Function(next_day)
+# ==============================
+# End of Day Blackout
+# ==============================
 
 screen day_blackout():
 
-    zorder 1000
-    modal True
-
     add Solid("#000000")
+
+    # Block interaction with application
+    button:
+
+        xfill True
+        yfill True
+        background Solid("#000000")
+        action NullAction()
 
     vbox:
 
@@ -158,11 +152,18 @@ screen day_blackout():
         yalign 0.5
         spacing 25
 
-        text "Day [day] Complete":
+        text "Day [day_number] Complete":
+
             size 45
             color "#FFFFFF"
             xalign 0.5
 
         textbutton "Next Day":
+
             xalign 0.5
-            action Function(next_day)
+
+            text_size 28
+            text_idle_color "#60CFFF"
+            text_hover_color "#FFFFFF"
+
+            action Return("time_finished")

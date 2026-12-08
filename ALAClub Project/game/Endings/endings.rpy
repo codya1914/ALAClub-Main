@@ -14,17 +14,17 @@ label ending_safe:
 
     scene black with fade
 
-    centered "{size=50}ENDING 1{/size}"
+    centered "{color=#FFFFFF}{size=60}ENDING 1{/size}{/color}"
 
-    centered "{size=40}The Safe Choice{/size}"
+    centered "{color=#FFFFFF}{size=40}The Safe Choice{/size}"
 
-    centered "Nice job, [player_name]!"
+    centered "{color=#FFFFFF}Nice job, [player_name]!"
 
-    centered "You made your own decision instead of giving in to social pressure."
+    centered "{color=#FFFFFF}You made your own decision instead of giving in to social pressure."
 
-    centered "You are never obligated to join an online platform simply because someone recommends it."
+    centered "{color=#FFFFFF}You are never obligated to join an online platform simply because someone recommends it."
 
-    centered "Thank you for playing Online Connections."
+    centered "{color=#FFFFFF}Thank you for playing Online Connections."
 
     return
 
