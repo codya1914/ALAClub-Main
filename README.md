@@ -20,22 +20,7 @@ Rather than presenting the internet as completely good or completely bad, the ga
 
 ## Current Project Stage
 
-The project is currently in the **design and early development stage**.
-
-Milestone 1 focused on defining:
-
-- Stakeholders
-- User personas
-- Functional requirements
-- Non-functional requirements
-- Features
-- User stories
-- Acceptance criteria
-- Use case diagrams
-- Class diagrams
-- Sequence diagrams
-
-The next stage of the project will focus on turning these designs into a working game prototype.
+The project is currently in the **Finalized**.
 
 ## Core Gameplay
 
@@ -217,31 +202,12 @@ The main goals of the project are to:
 ### Anti-Linear Algebra Club
 
 **Talon Sargent**  
-Documentation and Testing
+Documentation, Testing, Brainstorming, Scenario Development, Image curator
 
 **Cody Adams**  
 Backend, Data Management, Programming, Brainstorming, and Scenario Development
 
-**Sean Kean**  
-Frontend and UI/UX Design
-
 Although members have primary areas of responsibility, the project is being developed collaboratively.
-
-## Development Status
-
-🚧 **In Development**
-
-Current focus:
-
-**Requirements and System Design → Prototype Development**
-
-The team has completed the initial requirements, feature planning, user stories, and UML system models. Development will continue by implementing and testing the main gameplay systems.
-
-## Future Development
-
-Future work will include implementing the game engine, creating the opening storyline, adding characters, developing branching decisions, tracking relationships, creating endings, implementing save/load support, testing story routes, and improving the game's user interface.
-
----
 
 **CS 484 — Software Engineering Project**  
 **Anti-Linear Algebra Club**
