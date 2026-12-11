@@ -3,17 +3,6 @@ screen online_connections():
 
     modal True
 
-    hbox:
-        xalign 0.98
-        yalign 0.02
-        spacing 20
-
-        textbutton "Save":
-            action ShowMenu("save")
-
-        textbutton "Load":
-            action ShowMenu("load")
-
     # Room background
     add get_background()
 
@@ -146,162 +135,12 @@ screen online_connections():
                     padding (10, 10)
                     background Solid("#292D37")
 
-                    vbox:
-                        spacing 10
-                        xfill True
-
-                        # CONTACT HEADER
-                        frame:
-                            xfill True
-                            ysize 75
-                            background Solid("#353A46")
-
-                            vbox:
-                                spacing 3
-
-                                if selected_chat == "none":
-
-                                    text "Messages":
-                                        size 28
-                                        bold True
-                                        color "#60CFFF"
-
-                                else:
-
-                                    text (friend_name if selected_chat == "mike" else selected_chat.capitalize()):
-                                        size 28
-                                        bold True
-                                        color "#60CFFF"
-
-                                    if selected_chat == "talon" and talon_story_complete:
-
-                                        text "Offline":
-                                            size 18
-                                            color "#A0A0A0"
-
-                                    elif selected_chat in ["talon", "mike"]:
-
-                                        text "Online":
-                                            size 18
-                                            color "#90EE90"
-
-                                    else:
-
-                                        text "Offline":
-                                            size 18
-                                            color "#A0A0A0"
-
-                        # -------------------------
-                        # MESSAGE AREA
-                        # -------------------------
-
-                        frame:
-                            xfill True
-                            ysize 325
-                            padding (20, 15)
-                            background Solid("#22252D")
-
-                            viewport:
-                                mousewheel True
-                                draggable True
-                                scrollbars "vertical"
-
-                                vbox:
-                                    spacing 18
-                                    xfill True
-
-                                    if selected_chat == "none":
-
-                                        text "Select a conversation.":
-                                            size 22
-                                            color "#E2E8F0"
-
-                                    elif selected_chat == "mike":
-
-                                        use incoming_message(
-                                            friend_name,
-                                            "Glad you downloaded the app!"
-                                        )
-
-                                    elif selected_chat == "talon":
-
-                                        for sender, message in talon_messages:
-
-                                            if sender == "You":
-
-                                                use outgoing_message(message)
-
-                                            else:
-
-                                                use incoming_message(sender, message)
-
-                                        if talon_story_complete:
-
-                                            text "Talon has gone offline.":
-                                                size 18
-                                                color "#A0A0A0"
-                                                xalign 0.5
-
-                                    elif selected_chat == "sean":
-
-                                        text "No new messages from Sean.":
-                                            size 22
-                                            color "#A0A0A0"
-
-                                    elif selected_chat == "cody":
-
-                                        text "No new messages from Cody.":
-                                            size 22
-                                            color "#A0A0A0"
-
-                        # -------------------------
-                        # RESPONSE BUTTONS
-                        # -------------------------
-
-                        frame:
-                            xfill True
-                            ysize 75
-                            background Solid("#303440")
-
-                            hbox:
-                                spacing 20
-                                xalign 0.5
-                                yalign 0.5
-
-                                if selected_chat == "talon":
-
-                                    if not talon_story_complete:
-
-                                        for response_text, response_id in get_talon_responses():
-
-                                            textbutton response_text:
-
-                                                text_size 18
-                                                text_idle_color "#E2E8F0"
-                                                text_hover_color "#FFFFFF"
-
-                                                background Solid("#354D63")
-                                                hover_background Solid("#456581")
-
-                                                padding (15, 10)
-
-                                                action Function(
-                                                    talon_respond,
-                                                    response_id
-                                                )
-
-                                    else:
-
-                                        text "Talon has gone offline.":
-                                            size 22
-                                            color "#A0A0A0"
-
-                                else:
-
-                                    text "No responses available.":
-                                        size 22
-                                        color "#A0A0A0"
-
+                    use oc_chat_panel(
+                        selected_chat,
+                        chat_height=155,
+                        response_height=115
+                    )
+                    
     # -------------------------
     # SETTINGS OVERLAY
     # -------------------------

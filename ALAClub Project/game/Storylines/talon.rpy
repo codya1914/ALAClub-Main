@@ -1,156 +1,47 @@
-
-# talon_story.rpy
-
-
-# -------------------------
-# Conversation History
-# -------------------------
-
-default talon_messages = [
-    ("Talon", "Hey, you're new here right?")
-]
-
-
-init python:
-
-    # -------------------------
-    # Available Responses
-    # -------------------------
-
-    def get_talon_responses():
-
-        if store.talon_progress == 0:
-
-            return [
-                ("Yeah, " + store.friend_name +
-                 " told me to download this.", "respond")
-            ]
-
-        elif store.talon_progress == 1:
-
-            return [
-                ("Tell him where you live", "share_location"),
-                ("Why do you want to know?", "question")
-            ]
-
-        elif store.talon_progress == 2:
-
-            return [
-                ("Keep talking", "keep_talking")
-            ]
-
-        elif store.talon_progress == 3:
-
-            return [
-                ("Continue", "continue")
-            ]
-
-        return []
-
-
-    # -------------------------
-    # Process Player Response
-    # -------------------------
-
-    def talon_respond(choice):
-
-        # Stage 0: Introduction
-
-        if store.talon_progress == 0 and choice == "respond":
-
-            store.talon_messages.append(
-                ("You", "Yeah, " + store.friend_name +
-                 " told me to download this.")
-            )
-
-            store.talon_messages.append(
-                ("Talon", "Nice. " + store.friend_name +
-                 "'s pretty cool.")
-            )
-
-            store.talon_messages.append(
-                ("Talon", "Where are you guys from?")
-            )
-
-            change_talon_trust(5)
-
-            store.talon_progress = 1
-
-
-        # Stage 1: Risky Choice
-
-        elif store.talon_progress == 1 and choice == "share_location":
-
-            store.talon_messages.append(
-                ("You", "I can tell you where I live.")
-            )
-
-            store.talon_messages.append(
-                ("Talon", "Oh cool. I've actually been near there before.")
-            )
-
-            change_risk(15)
-            change_talon_trust(10)
-            record_choice("risky")
-
-            store.personal_info_shared = True
-            store.talon_progress = 2
-
-
-        # Stage 1: Safe Choice
-
-        elif store.talon_progress == 1 and choice == "question":
-
-            store.talon_messages.append(
-                ("You", "Why do you want to know?")
-            )
-
-            store.talon_messages.append(
-                ("Talon", "Just curious lol.")
-            )
-
-            store.talon_messages.append(
-                ("Talon", "You don't have to tell me.")
-            )
-
-            change_awareness(10)
-            change_risk(-5)
-            record_choice("safe")
-
-            store.talon_progress = 3
-
-
-        # Stage 2: Continue Risky Branch
-
-        elif store.talon_progress == 2 and choice == "keep_talking":
-
-            store.talon_messages.append(
-                ("You", "Cool!")
-            )
-
-            finish_talon_conversation()
-
-
-        # Stage 3: Continue Safe Branch
-
-        elif store.talon_progress == 3 and choice == "continue":
-
-            store.talon_messages.append(
-                ("You", "Alright.")
-            )
-
-            finish_talon_conversation()
-
-
-    # -------------------------
-    # Complete Conversation
-    # -------------------------
-
-    def finish_talon_conversation():
-
-        store.talon_messages.append(
-            ("Talon", "Anyway, I've gotta go.")
-        )
-
-        store.talon_progress = 4
-        store.talon_story_complete = True
+init -1 python:
+    # ---------- TALON: stranger safety ----------
+    oc_talon = {
+        "start": oc_node(("Hey! I think I saw you in one of the public groups.",
+                          "I don't really know many people on here. How's your day going?"),
+            oc_option("Pretty good. What about you?", "intro", trust=5),
+            oc_option("Do I know you from somewhere?", "intro", awareness=3)),
+        "intro": oc_node(("Probably not yet. I'm Talon.",
+                          "I usually play games or look for things to do on weekends. What do you do for fun?"),
+            oc_option("I play games too. What do you play?", "common", trust=8),
+            oc_option("I keep my personal life pretty private online.", "common", awareness=4)),
+        "common": oc_node(("Fair enough. It gets boring doing everything alone.",
+                           "It's nice to have somebody to talk to who actually replies."),
+            oc_option("Yeah, I get what you mean.", "hangout", trust=8),
+            oc_option("We can chat here, but we just met.", "hangout", awareness=5)),
+        "hangout": oc_node(("Maybe we could hang out sometime instead of sitting on this app.",
+                            "Would you be interested in meeting in person?"),
+            oc_option("Sure, that sounds fun.", "address", trust=10),
+            oc_option("I'm not comfortable meeting somebody I just met.", "address", awareness=5)),
+        "address": oc_node(("Where do you live, anyway?", "Can you send me your home address?"),
+            oc_option("Okay, I'll send you my address. (Simulated)", "shared", 30, -10, 10, ("talon_address",)),
+            oc_option("No, I don't give my address to people online.", "refuse1", -2, 8, -5)),
+        "refuse1": oc_node(("Seriously? I thought we were getting along.",
+                            "You don't have to meet me. I just want to know where you live."),
+            oc_option("I guess I can tell you. (Simulated)", "shared", 30, -10, 8, ("talon_address",)),
+            oc_option("Getting along doesn't mean you need my address.", "refuse2", awareness=6, trust=-7)),
+        "refuse2": oc_node(("Why are you acting like I'm some kind of stranger?",
+                            "I already told you about myself. Why can't you answer one question?"),
+            oc_option("Fine, I'll send it. (Simulated)", "shared", 30, -10, 5, ("talon_address",)),
+            oc_option("We haven't verified who you are. I'm keeping it private.", "refuse3", awareness=8, trust=-10)),
+        "refuse3": oc_node(("Whatever. You're making this way more difficult than it needs to be.",
+                            "Are you going to tell me or not?"),
+            oc_option("Okay, here it is. (Simulated)", "shared", 30, -10, 0, ("talon_address",)),
+            oc_option("No. Stop asking me.", "angry", awareness=8, trust=-15, events=("talon_refused",))),
+        "angry": oc_node(("You know what? Forget it. This is a waste of my time.",
+                          "Don't bother messaging me again.", "@Talon went offline."),
+            oc_option("End the conversation.", "offline_refused", awareness=3, trust=-10, events=("talon_refused",)),
+            oc_option("Block and report the repeated pressure.", "offline_blocked", -4, 8, -15, ("talon_refused",), "talon_blocked")),
+        "shared": oc_node(("Oh. You actually sent it.", "I have what I needed. Bye.", "@Talon went offline."),
+            oc_option("That request was suspicious. End the chat.", "offline_shared", awareness=5, trust=-35),
+            oc_option("I shouldn't have sent that. End the chat.", "offline_shared", awareness=10, trust=-40),
+            oc_option("Block and report the account.", "offline_shared_blocked", -3, 10, -40, flag="talon_blocked")),
+        "offline_shared": oc_node(("@Your address may already be exposed.",)),
+        "offline_shared_blocked": oc_node(("@You blocked and reported the account. Blocking cannot undo information already shared.",)),
+        "offline_refused": oc_node(("@You did not share your address.",)),
+        "offline_blocked": oc_node(("@You blocked and reported Talon. Your address remains private.",)),
+    }

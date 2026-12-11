@@ -78,12 +78,7 @@ label open_platform:
 
         jump platform_uninstalled
 
-    if talon_story_complete:
-
-        jump ending_talon
-
     jump next_day
-
 
 # -------------------------
 # Uninstall Application
@@ -99,7 +94,7 @@ label platform_uninstalled:
 
     mc "Maybe this was the better choice."
 
-    if personal_info_shared:
+    if oc_has_incident("talon_address"):
 
         jump ending_talon
 
