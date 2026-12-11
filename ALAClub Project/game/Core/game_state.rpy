@@ -8,7 +8,6 @@
 
 default player_name = "Player"
 default friend_name = "Mike"
-
 default day_number = 1
 default time_of_day = "morning"
 
@@ -33,7 +32,6 @@ default show_settings = False
 
 default talon_progress = 0
 default talon_trust = 25
-
 default talon_story_complete = False
 default personal_info_shared = False
 
@@ -44,7 +42,6 @@ default personal_info_shared = False
 
 default risk_score = 0
 default awareness_score = 50
-
 default choices_made = 0
 default safe_choices = 0
 default risky_choices = 0

@@ -3,6 +3,17 @@ screen online_connections():
 
     modal True
 
+    hbox:
+        xalign 0.98
+        yalign 0.02
+        spacing 20
+
+        textbutton "Save":
+            action ShowMenu("save")
+
+        textbutton "Load":
+            action ShowMenu("load")
+
     # Room background
     add get_background()
 

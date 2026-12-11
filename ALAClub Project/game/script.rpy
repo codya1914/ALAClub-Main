@@ -67,6 +67,8 @@ label open_platform:
     $ platform_open = True
     $ show_settings = False
 
+    $ renpy.retain_after_load()
+
     call screen online_connections
 
     $ platform_open = False
