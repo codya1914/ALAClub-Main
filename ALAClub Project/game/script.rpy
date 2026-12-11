@@ -55,7 +55,6 @@ label start:
 
             jump ending_safe
 
-
 # -------------------------
 # Open Application
 # -------------------------
@@ -78,6 +77,10 @@ label open_platform:
 
         jump platform_uninstalled
 
+    if oc_ready_to_finish():
+
+        jump evaluate_ending
+
     jump next_day
 
 # -------------------------
@@ -94,18 +97,22 @@ label platform_uninstalled:
 
     mc "Maybe this was the better choice."
 
-    if oc_has_incident("talon_address"):
-
-        jump ending_talon
-
-    jump ending_safe
+    jump evaluate_ending
 
 
 # -------------------------
 # Day Transition
 # -------------------------
 
+# -------------------------
+# Day Transition
+# -------------------------
+
 label next_day:
+
+    if day_number >= oc_max_days:
+
+        jump evaluate_ending
 
     scene black with fade
 

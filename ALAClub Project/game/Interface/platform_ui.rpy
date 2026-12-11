@@ -50,11 +50,6 @@ screen online_connections():
                             color "#FFFFFF"
                             yalign 0.5
 
-                        text "Risk: [risk_score]/100":
-                            size 20
-                            color "#FF8585"
-                            yalign 0.5
-
                         textbutton "Settings":
                             text_size 20
                             text_idle_color "#E2E8F0"
@@ -89,27 +84,39 @@ screen online_connections():
 
                             null height 10
 
-                            for contact in ["Mike", "Talon", "Sean", "Cody"]:
+                            for contact in ["mike", "talon", "sean", "cody"]:
 
-                                textbutton (friend_name if contact == "Mike" else contact):
+                                button:
                                     xfill True
-
-                                    text_size 24
-                                    text_idle_color "#E2E8F0"
-                                    text_hover_color "#60CFFF"
-                                    text_selected_color "#60CFFF"
-                                    text_selected_idle_color "#60CFFF"
-
-                                    background Solid("#20232B")
+                                    padding (6, 8)
+                                    background Solid("#354D63" if selected_chat == contact else "#20232B")
                                     hover_background Solid("#303D50")
-                                    selected_background Solid("#354D63")
+                                    action SetVariable("selected_chat", contact)
 
-                                    selected (selected_chat == contact.lower())
+                                    hbox:
+                                        spacing 7
+                                        yalign 0.5
 
-                                    action SetVariable(
-                                        "selected_chat",
-                                        contact.lower()
-                                    )
+                                        text "●":
+                                            size 16
+                                            yalign 0.5
+                                            color ("#888888" if oc_is_offline(contact) else "#90EE90")
+
+                                        text oc_name(contact):
+                                            size 22
+                                            xmaximum 150
+                                            yalign 0.5
+                                            color ("#60CFFF" if selected_chat == contact else "#E2E8F0")
+                                            substitute False
+
+                                        if contact == "mike" and oc_friend_unread() > 0:
+                                            frame:
+                                                padding (5, 2)
+                                                yalign 0.5
+                                                background Solid("#354D63")
+                                                text str(oc_friend_unread()):
+                                                    color "#60CFFF"
+                                                    size 16
 
                         # Close application
                         textbutton "Close App":
@@ -137,10 +144,10 @@ screen online_connections():
 
                     use oc_chat_panel(
                         selected_chat,
-                        chat_height=155,
-                        response_height=115
+                        chat_height=205,
+                        response_height=135
                     )
-                    
+
     # -------------------------
     # SETTINGS OVERLAY
     # -------------------------

@@ -22,7 +22,7 @@ init -2 python:
     def oc_node(messages, *choices):
         return (messages, choices)
 
-init python:
+init 10 python:
     oc_stories = {"talon": oc_talon, "sean": oc_sean, "cody": oc_cody}
 
     # ---------- Shared story engine ----------
@@ -207,13 +207,13 @@ screen oc_chat_panel(contact, chat_height=300, response_height=220):
                     text "Online" size 20 color "#8DE0A4" yalign 0.5
 
             viewport:
-                id ("oc_history_" + contact_id + "_" + oc_view_key(contact_id))
+                id ("oc_history_" + contact_id)
                 xfill True
                 ysize chat_height
                 mousewheel True
                 draggable True
                 scrollbars "vertical"
-                yinitial 1.0
+                yinitial 0.0
 
                 vbox:
                     xfill True
@@ -238,14 +238,11 @@ screen oc_chat_panel(contact, chat_height=300, response_height=220):
                 xfill True
                 padding (12, 10)
                 background Solid("#202631")
-                vbox:
-                    spacing 5
-                    text "Risk: [risk_score]/100" color "#FF9494" size 18
-                    bar value StaticValue(risk_score, 100) xmaximum 400 ysize 8
-                    text "Awareness: [awareness_score]/100" color "#9AE5AC" size 18
-                    bar value StaticValue(awareness_score, 100) xmaximum 400 ysize 8
-                    text ("Trust in " + oc_name(contact_id) + ": " + str(oc_trust(contact_id)) + "/100") color "#9FC8FF" size 18 substitute False
-                    bar value StaticValue(oc_trust(contact_id), 100) xmaximum 400 ysize 8
+                hbox:
+                    spacing 10
+                    use oc_stat("Risk", risk_score, "#FF8585")
+                    use oc_stat("Awareness", awareness_score, "#90EE90")
+                    use oc_stat("Trust", oc_trust(contact_id), "#60CFFF")
 
             if oc_responses(contact_id):
                 if oc_is_offline(contact_id):
@@ -278,3 +275,32 @@ screen oc_chat_panel(contact, chat_height=300, response_height=220):
                 text "This conversation has ended." color "#C6CFDD" size 20
     else:
         text "Select a contact to start a conversation." color "#FFFFFF" size 24
+
+# Custom colors only for the chat scrollbars.
+style oc_chat_vscrollbar is vscrollbar:
+    xsize 10
+    base_bar Solid("#22252D")
+    thumb Solid("#60748A")
+    hover_thumb Solid("#86A5BF")
+    thumb_shadow None
+    top_gutter 0
+    bottom_gutter 0
+    unscrollable "hide"
+
+screen oc_stat(stat_name, stat_value, stat_color):
+    vbox:
+        xsize 245
+        spacing 5
+        text (stat_name + ": " + str(stat_value) + "/100"):
+            size 18
+            color stat_color
+        bar:
+            value StaticValue(stat_value, 100)
+            xfill True
+            ysize 8
+            left_bar Solid(stat_color)
+            right_bar Solid("#484E5B")
+            left_gutter 0
+            right_gutter 0
+            thumb None
+            thumb_shadow None
